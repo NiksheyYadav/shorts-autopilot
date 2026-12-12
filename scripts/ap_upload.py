@@ -6,17 +6,23 @@ import json, sys
 from ap_common import *
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
 
-def creds():
+def creds(open_browser=True):
     from google_auth_oauthlib.flow import InstalledAppFlow
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
+    import re
     tok = WORK / "youtube_token.json"; c = None
     if tok.exists(): c = Credentials.from_authorized_user_file(str(tok), SCOPES)
-    if c and c.expired and c.refresh_token: c.refresh(Request())
+    if c and c.expired and c.refresh_token: c.refresh(Request()); tok.write_text(c.to_json())
     if not c or not c.valid:
         cs = WORK / "client_secret.json"
         if not cs.exists(): sys.exit(f"missing {cs}: see the docstring for the one-time OAuth setup")
-        c = InstalledAppFlow.from_client_secrets_file(str(cs), SCOPES).run_local_server(port=0); tok.write_text(c.to_json())
+        conf = json.loads(cs.read_text()); inner = next(iter(conf.values())); port = 0
+        for u in inner.get("redirect_uris", []):          # a "web" client needs the exact registered redirect, e.g. http://localhost:8501/
+            m = re.match(r"http://localhost:(\d+)/?$", u)
+            if m: port = int(m.group(1)); break
+        c = InstalledAppFlow.from_client_secrets_file(str(cs), SCOPES).run_local_server(port=port, open_browser=open_browser, authorization_prompt_message="AUTH_URL: {url}")
+        tok.write_text(c.to_json())
     return c
 
 def body(ep):
@@ -25,7 +31,7 @@ def body(ep):
 
 def main():
     a = sys.argv[1:]; 
-    if "--auth" in a: creds(); print("authorised"); return
+    if "--auth" in a: creds(open_browser="--no-browser" not in a); print("authorised"); return
     ep_id = a[0]; ep = read_episode(ep_id); mp4 = episode_dir(ep_id) / "out" / "master.mp4"; b = body(ep)
     if "--dry-run" in a: print(json.dumps(b, indent=1)); print("file:", mp4, mp4.exists()); return
     from googleapiclient.discovery import build
