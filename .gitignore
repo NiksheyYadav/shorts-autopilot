@@ -1,0 +1,7 @@
+template/lib/three/
+autopilot-work/
+*.env
+.env
+client_secret.json
+youtube_token.json
+__pycache__/

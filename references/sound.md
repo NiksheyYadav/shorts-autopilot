@@ -1,0 +1,5 @@
+# Sound with earshot
+Install: `pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"` (GitHub, not PyPI) and `npx skills add Leonxlnx/earshot`. `scripts/ap_mix.py` renders one spec of designs (`whoosh/fast`, `whoosh/sweep`, `tick/key`, `thump/door`, `click/cursor`, `rise/breath`, `glitch/short`, ambience `room_tone/quiet` and `city/distant`, music loop `bed/warm`) in one `earshot make --spec` call so levels balance, then places each effect at cue minus its peak time.
+- `earshot makes no X` in an answer means a stand-in: use `earshot build "X" --part "..."`, read `fit:`, and call a sketch a sketch (a built fan hum came out as a fridge-hum sketch).
+- You cannot hear. Use `earshot critique <mp4>`, `timeline --cues`, `sheet` and quote numbers (LUFS, true peak, sync %). The listening models (~1.1 GB) download on first use.
+- Mix is stereo; loudness is measured on stereo (a mono mix reads 3 dB quieter than it plays). Target -14 LUFS, effects ~9 dB under the voice, ducking under the voice, true peak under -1.5 dB.

@@ -1,0 +1,155 @@
+{
+ "id": "first-short",
+ "title": "ChatGPT guesses its next word (Shorts example)",
+ "description": "Every ChatGPT answer is built one word at a time, and each word is a guess. The bars are real next-word scores from GPT-2, a small open model, for the prompt \"The capital of France is\". Not ChatGPT's own numbers.\n\n#AI #ChatGPT #LLM #Shorts",
+ "tags": [
+  "ChatGPT",
+  "how AI works",
+  "next token prediction",
+  "GPT-2",
+  "LLM",
+  "Shorts"
+ ],
+ "voice": {
+  "voice_id": "YOUR_ELEVENLABS_VOICE_ID",
+  "model": "eleven_v4",
+  "tempo": 1.0
+ },
+ "lines": [
+  "ChatGPT is guessing its next word.",
+  "Give it: The capital of France is.",
+  "It doesn't look anything up. It scores every word it knows,",
+  "and the word it finds most likely gets the highest score.",
+  "It picks one, adds it to the sentence, and guesses again.",
+  "That's the whole trick. Word. Guess. Repeat.",
+  "A longer answer is just more guesses.",
+  "And while you watch this, somewhere,"
+ ],
+ "kind": "3d",
+ "scene": "scene.js",
+ "data_files": [
+  "scores.js"
+ ],
+ "captions": [
+  {
+   "line": 0,
+   "text": "ChatGPT guesses each word"
+  },
+  {
+   "line": 1,
+   "text": "The capital of France is"
+  },
+  {
+   "line": 2,
+   "text": "real GPT-2 scores"
+  },
+  {
+   "line": 3,
+   "text": "highest score wins"
+  },
+  {
+   "line": 4,
+   "text": "pick, add, guess again"
+  },
+  {
+   "line": 5,
+   "text": "Word. Guess. Repeat."
+  },
+  {
+   "line": 6,
+   "text": "more words, more guesses"
+  },
+  {
+   "line": 7,
+   "text": "while you watch..."
+  }
+ ],
+ "sfx": [
+  [
+   "thump_door",
+   0.1,
+   0
+  ],
+  [
+   "tick_key",
+   3.04,
+   0
+  ],
+  [
+   "tick_key",
+   3.6,
+   0
+  ],
+  [
+   "tick_key",
+   3.88,
+   0
+  ],
+  [
+   "tick_key",
+   4.14,
+   0
+  ],
+  [
+   "tick_key",
+   4.48,
+   0
+  ],
+  [
+   "whoosh_sweep",
+   7.3,
+   -2
+  ],
+  [
+   "thump_door",
+   11.4,
+   0
+  ],
+  [
+   "whoosh_fast",
+   13.6,
+   0
+  ],
+  [
+   "tick_key",
+   14.1,
+   0
+  ],
+  [
+   "tick_key",
+   14.9,
+   0
+  ],
+  [
+   "tick_key",
+   17.68,
+   0
+  ],
+  [
+   "tick_key",
+   18.24,
+   0
+  ],
+  [
+   "tick_key",
+   19.0,
+   0
+  ],
+  [
+   "whoosh_sweep",
+   20.1,
+   -1
+  ],
+  [
+   "whoosh_sweep",
+   22.1,
+   -6
+  ]
+ ],
+ "ambience": "amb_room",
+ "music": true,
+ "fact_check": [
+  "GPT-2 small, top-5 next-token probabilities for the exact prompt, run locally (transformers). The top word was 'the' (8%); 'Paris' was 5th (3%).",
+  "Anthropic's interpretability research found Claude plans ahead (rhyme words), so the script does not claim a model 'doesn't know how its sentence ends'."
+ ]
+}
